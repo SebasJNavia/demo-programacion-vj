@@ -514,7 +514,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d98d0e6c022c67d4bba883e0734501f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
-  player: {fileID: 1841293476}
+  target: {fileID: 1841293489}
+  localOffset: {x: 0, y: 2, z: -4}
+  followSpeed: 10
+  lookAtTarget: 1
+  lookHeight: 1.2
 --- !u!1 &1841293476 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 110047599880837438, guid: 9eb0583f4881c5b4fbc5a9474cad468b, type: 3}
@@ -540,6 +544,11 @@ MonoBehaviour:
   rotationSpeed: 120
   jumpForce: 6.5
   groundCheckRadius: 0.25
+--- !u!4 &1841293489 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4172265212883620441, guid: 9eb0583f4881c5b4fbc5a9474cad468b, type: 3}
+  m_PrefabInstance: {fileID: 4544308551391641614}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4544308551391641614
 PrefabInstance:
   m_ObjectHideFlags: 0

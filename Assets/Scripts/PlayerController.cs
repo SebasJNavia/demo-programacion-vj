@@ -1,14 +1,20 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
+[RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
 {
-    //Variables
+    [Header("References")]
     [SerializeField] private Transform groundCheck;
+
     [SerializeField] private LayerMask groundLayer;
+
+    [Header("Movement")]
     [SerializeField] private float moveSpeed = 7f;
-    [SerializeField] private float rotationSpeed = 120f;
+
+    [SerializeField] private float rotationSpeed = 120f; // degrees per second
+
+    [Header("Jump")]
     [SerializeField] private float jumpForce = 6.5f;
     [SerializeField] private float groundCheckRadius = 0.25f;
 
@@ -43,7 +49,6 @@ public class PlayerController : MonoBehaviour
 
     private void CheckGround()
     {
-        //Avoids error if no groundCheck reference
         if (groundCheck != null)
         {
             isGrounded = Physics.CheckSphere(groundCheck.position, groundCheckRadius, groundLayer);
@@ -63,19 +68,32 @@ public class PlayerController : MonoBehaviour
         forward.Normalize();
 
         Vector3 horizontalVelocity = forward * (moveInput.y * moveSpeed);
-        rb.linearVelocity = new Vector3(horizontalVelocity.x, rb.linearVelocity.y, horizontalVelocity.z);
+        rb.linearVelocity = new Vector3(
+            horizontalVelocity.x,
+            rb.linearVelocity.y,
+            horizontalVelocity.z
+        );
     }
 
     private void HandleJump()
     {
-        if (jumpRequested)
+        if (!jumpRequested) return;
+
+        jumpRequested = false;
+
+        if (isGrounded)
         {
-            if (isGrounded)
-            {
-                rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-                rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-            }
-            jumpRequested = false;
+            // Reset vertical velocity so the jump always has the same height
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
         }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (groundCheck == null) return;
+
+        Gizmos.color = isGrounded ? Color.green : Color.red;
+        Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
     }
 }

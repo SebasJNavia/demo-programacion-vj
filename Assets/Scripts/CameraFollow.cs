@@ -2,17 +2,38 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    public GameObject player;
-    private Vector3 offset = new Vector3(0, 0, -3);
-
-    void LateUpdate()
+    [Header("Referencias")]
+    [SerializeField] private Transform target;                 // El Player
+    
+    [Header("Posición relativa al Player")]
+    [SerializeField] private Vector3 localOffset = new Vector3(0f, 2f, -4f);
+    [SerializeField] private float followSpeed = 10f;          // 0 = sigue instantáneo
+    
+    [Header("Mirada")]
+    [SerializeField] private bool lookAtTarget = true;
+    [SerializeField] private float lookHeight = 0.5f;          // altura del punto al que mira
+    
+    private void LateUpdate()
     {
-        //Avoids error if no player reference
-        if (player == null) return;
-        
-        //rotates the offset with the players rotation, without it the camera would spin on its yaw at the same rate as the player
-        transform.position = player.transform.position + player.transform.rotation * offset;
-        //Alings the camera's forward with the players, without it, the camera would rotate without looking at the player
-        transform.rotation = player.transform.rotation;
+        if (target == null) return;
+    
+        // Posición local respecto al Player (padre). Hereda su rotación en Y solo.
+        transform.localPosition = Vector3.Lerp(
+            transform.localPosition,
+            localOffset,
+            followSpeed * Time.deltaTime
+        );
+    
+        if (lookAtTarget)
+        {
+            // Mira un poco más arriba del centro del Player
+            Vector3 puntoMirada = target.position + Vector3.up * lookHeight;
+            transform.LookAt(puntoMirada, Vector3.up);
+        }
+        else
+        {
+            // Sin LookAt: mira hacia donde mira el Player
+            transform.localRotation = Quaternion.identity;
+        }
     }
 }
