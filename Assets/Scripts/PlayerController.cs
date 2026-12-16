@@ -1,18 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody))]
+
 public class PlayerController : MonoBehaviour
 {
-    [Header("References")]
+    //Variables
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
-
-    [Header("Movement")]
     [SerializeField] private float moveSpeed = 7f;
-    [SerializeField] private float rotationSpeed = 120f; // degrees per second
-
-    [Header("Jump")]
+    [SerializeField] private float rotationSpeed = 120f;
     [SerializeField] private float jumpForce = 6.5f;
     [SerializeField] private float groundCheckRadius = 0.25f;
 
@@ -47,6 +43,7 @@ public class PlayerController : MonoBehaviour
 
     private void CheckGround()
     {
+        //Avoids error if no groundCheck reference
         if (groundCheck != null)
         {
             isGrounded = Physics.CheckSphere(groundCheck.position, groundCheckRadius, groundLayer);
@@ -80,6 +77,5 @@ public class PlayerController : MonoBehaviour
             }
             jumpRequested = false;
         }
-    }
     }
 }

@@ -10,8 +10,9 @@ public class CameraFollow : MonoBehaviour
         //Avoids error if no player reference
         if (player == null) return;
         
-        
+        //rotates the offset with the players rotation, without it the camera would spin on its yaw at the same rate as the player
         transform.position = player.transform.position + player.transform.rotation * offset;
+        //Alings the camera's forward with the players, without it, the camera would rotate without looking at the player
         transform.rotation = player.transform.rotation;
     }
 }
